@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FDE Pair Roadmap: 20 Weeks</title>
+<meta name="claude:search" content="A 20-week study roadmap for two people preparing for forward deployed engineer roles, covering generative AI, AI agents and cloud basics. Daily teach-back topics, weekly mock interviews, ticks, notes and scores.">
+<style>
+:root{--bg:#eef3f1;--s:#fff;--t:#14252b;--m:#54686e;--l:#c9d8d4;--a:#0b6e69;--b:#8a4fbf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c20;--s:#172a30;--t:#e4efec;--m:#9db3b4;--l:#2c454b;--a:#52c7bd;--b:#c49af0;color-scheme:dark}}
+a{color:var(--a)}summary{cursor:pointer;font-weight:600;padding:10px 0;border-top:1px solid var(--l)}
+:root[data-theme=dark]{--bg:#0f1c20;--s:#172a30;--t:#e4efec;--m:#9db3b4;--l:#2c454b;--a:#52c7bd;--b:#c49af0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}h2{font-size:1.15rem;margin:24px 0 8px}p{margin:6px 0}.m{color:var(--m)}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:6px;padding:6px 8px;box-sizing:border-box}
+textarea,select.w{width:100%}input[type=checkbox]{width:19px;height:19px;accent-color:var(--a)}
+.d{background:var(--s);border-top:1px solid var(--l);padding:10px}.a{border-left:4px solid var(--a);padding-left:8px}.b{border-left:4px solid var(--b);padding-left:8px}
+progress{width:100%;accent-color:var(--a)}table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--l);padding:5px;vertical-align:top}
+</style>
+<body><main>
+<p><button id="in">Sign in with Google</button> <span id="gate" role="status"></span></p>
+<div id="app" hidden>
+<h1>Two people, one FDE roadmap</h1>
+<p class="m">20 weeks from 28 December 2026: teach each other on weekdays, interview each other on Saturdays.</p>
+<p><input id="na" aria-label="First name" placeholder="Person A"> <input id="nb" aria-label="Second name" placeholder="Person B"></p>
+<p class="m" id="st" role="status">Connecting to shared progress…</p>
+<h2>Daily discussion, 45 minutes</h2>
+<table><tr><td>5 min</td><td>Each says: done yesterday, doing today, stuck on</td></tr>
+<tr><td>12 min</td><td>First teacher explains the concept without notes</td></tr>
+<tr><td>12 min</td><td>Second teacher shows it working: code, demo or diagram</td></tr>
+<tr><td>10 min</td><td>Listener asks “why?”, “what breaks?”, “what would it cost?”, then repeats it back</td></tr>
+<tr><td>6 min</td><td>Write one gap each and tomorrow’s target</td></tr></table>
+<p class="m">Study both halves beforehand. Roles swap every day. Sunday is rest or catch-up.</p>
+<h2>All 20 weeks</h2>
+<p class="m">Tap a week to open it.</p>
+<progress id="p" max="120" aria-label="Sessions done"></progress><p class="m" id="pt"></p>
+<div id="v"></div>
+<h2>Mock interview format, 60 minutes each way</h2>
+<table><tr><td>10 min</td><td>Explain one of your projects to a non-technical client</td></tr>
+<tr><td>20 min</td><td>The week’s mock task (shown on Saturday)</td></tr>
+<tr><td>15 min</td><td>Coding: one DSA or API/data-parsing problem</td></tr>
+<tr><td>15 min</td><td>Feedback: one strength, two fixes, scores out of 5</td></tr></table>
+<p class="m">Score: clarifying questions, problem breakdown, technical depth, trade-offs, communication.</p>
+</div></main><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+const W=`LLM basics|Tokens;Context window;Temperature and sampling;Transformers at a high level;Calling an LLM API|CLI chatbot with streaming|Explain an LLM to a shop owner
+Prompting|System prompts;Few-shot examples;Structured JSON output;Prompt injection;Cost per request|Invoice-to-JSON extractor|Client wants “a ChatGPT for us”: ask questions first
+Cloud basics|IaaS, PaaS, serverless;Regions and availability zones;IAM and least privilege;Object storage;Billing alerts|Host a static site with a budget alert|Explain cloud costs to a manager
+Networking and Linux|HTTP and status codes;DNS and TLS;VPC and subnets;SSH and logs;Environment secrets|Deploy a small API on a VM|Debug “the site is down” aloud
+APIs and data|REST design;Auth and API keys;Webhooks;SQL joins;Retries and rate limits|FastAPI service with a database|Integrate with a client’s old API
+Docker and serverless|Images and containers;Dockerfile layers;Compose;Serverless functions;Queues|Containerise the API|Choose container or serverless
+Embeddings|Embeddings;Cosine similarity;Chunking;Vector databases;Hybrid search|Semantic search over your notes|Search returns bad results: diagnose
+RAG|RAG pipeline;Retrieval vs long context;Re-ranking;Citations;Access control|Document Q&A with sources|Design a policy assistant for a bank
+Evaluation|Golden test sets;Retrieval metrics;Hallucination checks;LLM as judge;Latency and cost tracking|50-question eval for your RAG app|Prove to a client it works
+Tool calling|Function calling;Tool schemas;Agent loop;Error handling;Stopping limits|Agent with 3 tools, no framework|Agent loops forever: debug it
+Agent design|Workflow vs agent;Planning;Short and long-term memory;Human approval;Multi-agent trade-offs|Support-ticket triage agent|Argue whether an agent is needed
+Agent frameworks|State graphs;Routing;Checkpoints;Parallel steps;Tracing|Rebuild week 10 agent in one framework|Justify framework choice
+MCP and integrations|What MCP is;MCP server tools;MCP resources;OAuth basics;Tool permissions|Your own MCP server|Connect an agent to a client system
+Safety and security|Guardrails;Indirect prompt injection;PII handling;Audit logs;Fallbacks|Attack each other’s agents|Answer a client security review
+Cloud AI services|Managed model APIs;Serverless deploy;Managed vector stores;Monitoring;CI/CD|Deploy the RAG app to AWS|Estimate monthly cost for 1,000 users
+System design|Load balancing;Caching;Async jobs;Scaling databases;Model routing|Architecture diagram with trade-offs|Design an AI support desk
+FDE: discovery|What an FDE does;Discovery questions;Success metrics;Scoping an MVP;Saying no politely|One-page scope for a fake client|Vague request to clear plan
+FDE: delivery|Demo storytelling;Handling a failing demo;Status updates;Handover docs;Pushback and trade-offs|Five-minute recorded demo|Angry client: pilot accuracy is low
+Capstone|Problem and users;Architecture;Data and evals;Deployment;Cost and security|Joint capstone, deployed|Present capstone to a “CTO”
+Final interviews|Project deep dive;GenAI revision;Agent revision;Cloud revision;Behavioural stories|Polish README, demo and resume|Full interview loop`.split("\n").map(x=>x.split("|"));
+const L=`text to tokens, why cost and limits are counted in tokens, count tokens in a sentence|what fits in one request, truncation, why long chats forget|how the next token is picked, top-p, when to use low temperature|embeddings, attention, predicting the next token; no maths needed|roles, API key in env variable, streaming, handling errors
+role, task, constraints, output format|zero-shot vs few-shot, choosing examples that cover edge cases|JSON schema, validating output, retrying bad responses|direct and indirect attacks, separating data from instructions|input vs output price, caching, picking a smaller model
+what you manage in each model, one example of each|latency, redundancy, data residency|users, roles, policies; why not to use the root account|buckets, permissions, signed URLs, keeping data private|budgets, alerts, free-tier limits, deleting unused resources
+GET and POST, 2xx, 4xx, 5xx, headers|domain lookup steps, certificates, HTTPS handshake|public and private subnets, security groups, open ports|key-based login, reading and following logs, checking processes|env variables, secret managers, never committing keys
+resources, verbs, status codes, pagination|API keys vs OAuth vs JWT, rotating keys|push vs polling, verifying signatures, duplicate events|inner and left joins, group by, indexes|exponential backoff, 429 errors, idempotency
+image vs container, ports, volumes|layer caching, small base images, non-root user|running app and database together, networks, health checks|triggers, cold starts, timeouts, when it is cheaper|producer and consumer, retries, dead-letter queue
+meaning as vectors, choosing a model, dimensions|why angle measures similarity; compute one by hand|fixed vs by heading, overlap, effect of chunk size|indexes, approximate search, metadata filters|keyword (BM25) plus vector search, combining ranks
+ingest, chunk, embed, retrieve, generate|when to just send the whole document|second-pass scoring of retrieved chunks|showing sources, saying “I don’t know”|filtering by user before retrieval, never leaking documents
+writing questions with expected answers, covering edge cases|recall@k, precision, was the right chunk found|faithfulness to sources, unsupported claims|rubrics, judge bias, spot-checking by hand|p50 and p95 latency, cost per answer, logging
+model asks, your code runs, result goes back|names, descriptions, parameter types|think, act, observe; read about ReAct|bad arguments, failed tools, useful error messages|max steps, budgets, detecting repeated calls
+fixed steps vs model-chosen steps, when each wins|breaking a goal into steps, replanning|conversation history, summaries, stored facts|which actions need confirmation, pause and resume|orchestrator and workers, extra cost and failure points
+nodes, edges, shared state (try LangGraph)|classify then send to the right path|saving state, resuming after failure|running independent calls together, merging results|reading a run step by step, finding the slow or wrong step
+hosts, clients, servers; why a standard helps|defining tools, inputs and outputs, local testing|exposing files and records as readable context|authorisation flow, scopes, tokens|read vs write tools, least privilege, confirmations
+input and output checks, refusing out-of-scope requests|instructions hidden in web pages or files|detecting, masking, what never to send or log|who asked, what ran, what changed|timeouts, backup model, handing to a human
+calling models through your cloud (Amazon Bedrock)|functions or containers behind an API|managed options and their price trade-offs|logs, metrics, alarms for errors and spend|test and deploy on every push, rollback
+spreading traffic, health checks, stateless servers|what to cache, expiry, stale data|queues and workers for slow tasks|indexes, read replicas, sharding basics|cheap model first, escalate hard cases
+how FDEs differ from SDEs: code, deploy, work with the client|current process, pain, users, data, constraints|baseline, target, how it will be measured|must-have vs later, one workflow first, timeline|offer an alternative, explain the risk
+problem, demo, result; no jargon|backup recording, honest explanation, next step|done, blocked, next, risks|setup, runbook, known limits, owners|speed vs quality vs cost, giving options
+pick a real user and problem, write success metrics|diagram, components, why each was chosen|test set, baseline score, improvements|live URL, CI/CD, monitoring|monthly estimate, threat list, fixes
+explain a project: problem, your part, decisions, results|RAG, evaluation, prompting from memory|tool loop, memory, MCP from memory|IAM, networking, serverless, cost from memory|conflict, failure, ownership stories (situation, action, result)`.split("\n").map(x=>x.split("|"));
+let S={},col=null,ready=false;const pending={},timers={},chain={};
+const status=m=>$("st").textContent=m;
+function save(k){pending[k]=1;clearTimeout(timers[k]);timers[k]=setTimeout(()=>{chain[k]=(chain[k]||Promise.resolve()).then(async()=>{const v=S[k];
+try{await col.doc(k).set({v});if(S[k]===v)delete pending[k];status("Shared progress is on")}catch(e){status("Not saved. Ask the owner for access that lets you edit, then type the change again.")}})},600)}
+function paint(){document.querySelectorAll("[data-k]").forEach(e=>{e.disabled=!ready;if(e===document.activeElement)return;const v=S[e.dataset.k];
+if(e.type=="checkbox")e.checked=!!v;else e.value=v||""});count()}
+const $=i=>document.getElementById(i),D=864e5,start=Date.UTC(2026,11,28);
+const date=n=>new Date(start+n*D).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const el=(t,a,...c)=>{const e=Object.assign(document.createElement(t),a);e.append(...c);return e};
+const name=i=>S[i?"nb":"na"]||(i?"Person B":"Person A");
+const field=(k,label,tag="textarea")=>mark(el(tag,{value:S[k]||"",disabled:!ready,placeholder:label,ariaLabel:label,oninput:e=>{S[k]=e.target.value;save(k)}}),k);
+const mark=(e,k)=>(e.dataset.k=k,e);
+const tick=(k,label)=>el("label",{},mark(el("input",{type:"checkbox",checked:!!S[k],disabled:!ready,onchange:e=>{S[k]=e.target.checked;save(k);count()}}),k)," "+label);
+function count(){const n=Object.keys(S).filter(k=>k[0]=="t"&&S[k]).length;$("p").value=n;$("pt").textContent=n+" of 120 sessions done"}
+function week(w,open){const [title,topics,build,mock]=W[w],v=el("details",{open},el("summary",{},"Week "+(w+1)+": "+title+" ("+date(w*7)+" to "+date(w*7+5)+")"));v.append(el("p",{},"Build together: "+build));
+topics.split(";").forEach((t,i)=>{const f=(w*5+i)%2,k=w+"-"+i;v.append(el("div",{className:"d"},el("p",{},el("b",{},date(w*7+i)+": "+t)),el("p",{},"Learn: "+L[w][i]),el("p",{},el("a",{href:"https://www.youtube.com/results?search_query="+encodeURIComponent(t+" explained"),target:"_blank",rel:"noopener",textContent:"Find videos"})),
+el("p",{className:f?"b":"a"},name(f)+" explains the concept"),el("p",{className:f?"a":"b"},name(1-f)+" shows an example"),tick("t"+k,"Discussed"),field("n"+k,"Gaps and next target")))});
+v.append(el("div",{className:"d"},el("p",{},el("b",{},date(w*7+5)+": mock interviews")),el("p",{},"Task: "+mock),tick("t"+w+"-m","Both mocks done"),
+el("p",{},field("x"+w,name(0)+" score /25","input")," ",field("y"+w,name(1)+" score /25","input")),field("f"+w,"Feedback for each other")));return v}
+const now=Math.min(19,Math.max(0,Math.floor((Date.now()-start)/D/7)));
+function show(){const old=[...$("v").children];$("v").replaceChildren(...W.map((_,w)=>week(w,old[w]?old[w].open:w===now)))}
+["na","nb"].forEach(k=>{mark($(k),k).disabled=true;$(k).oninput=e=>{S[k]=e.target.value;save(k);show()}});
+show();count();
+// Paste your Firebase web config here
+const config={apiKey:"AIzaSyBS7fubQal0pAkCOr4FU2QTCmR0wFmc1cg",authDomain:"fde-roadmap-fcbd0.firebaseapp.com",projectId:"fde-roadmap-fcbd0",appId:"1:471174464211:web:95cabe3c6775fa5b988a26"};
+firebase.initializeApp(config);const auth=firebase.auth();
+$("in").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("gate").textContent="Sign-in failed: "+e.code);
+auth.onAuthStateChanged(user=>{if(!user)return;$("in").hidden=true;$("gate").textContent="Loading…";col=firebase.firestore().collection("pair");
+let moved=false;col.onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache)return;const R={};q.docs.forEach(d=>R[d.id]=d.data().v);
+for(const k in pending)R[k]=S[k];S=R;const first=!ready;ready=true;
+if(!moved){moved=true;try{const old=JSON.parse(localStorage.fde||"{}");for(const k in old)if(!(k in S)&&old[k]){S[k]=old[k];save(k)}}catch(e){}}
+status("Shared progress is on");$("app").hidden=false;$("gate").textContent="";if(first)show();paint()},()=>{$("app").hidden=true;$("gate").textContent="This Google account has no access."})});
+</script>
